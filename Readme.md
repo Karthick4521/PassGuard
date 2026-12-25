@@ -1,7 +1,7 @@
 # 🔐 PassGuard – Password Strength Checker
 
 ## Project Overview
-PassGuard is a Python-based command-line application that evaluates password strength and provides suggestions to improve password security. It also estimates password entropy and detects common password patterns.
+PassGuard is a Python-based command-line application that evaluates password strength and provides suggestions to improve password security. It estimates password entropy, detects common password patterns, and checks whether a password appears in known data breaches using the Have I Been Pwned (HIBP) API.
 
 ## Features
 - Checks password length (12+ characters).
@@ -17,17 +17,26 @@ PassGuard is a Python-based command-line application that evaluates password str
 - Identifies year patterns in passwords.
 - Provides improvement suggestions.
 - Uses getpass to hide password input.
+- Checks known password breaches using the HIBP Range API.
+- Uses k-Anonymity by sending only the first 5 characters of the SHA-1 hash.
+- Handles API timeouts and connection errors.
 
 ## Technologies Used
 - Python
 - math module
 - getpass module
 - string module
+- re module
+- hashlib
+- requests
 - pytest
+- unittest.mock
 
 ## Project Files
 - `Passguard.py` – Main password checker.
-- `test_passguard.py` – Automated test cases.
+- `breach_check.py` – HIBP breach-checking module.
+- `test_passguard.py` – Automated password checker tests.
+- `test_breach_check.py` – Automated breach-checking tests.
 - `common.txt` – List of common passwords and words.
 - `README.md` – Project documentation.
 
@@ -35,26 +44,33 @@ PassGuard is a Python-based command-line application that evaluates password str
 
 1. Install Python.
 2. Download or clone this repository.
-3. Open the project folder in VS Code.
-4. Run:
+3. Install the required package:
+
+```bash
+python -m pip install requests
+```
+
+4. Open the project folder in VS Code.
+5. Run:
 
 ```bash
 python Passguard.py
 ```
 
-5. Enter a sample password to check its strength.
+6. Enter a sample password to check its strength.
 
 ## Automated Testing
 
-Run the following command:
+Run all tests using:
 
 ```bash
 python -m pytest -v
 ```
 
-**Test Results: 11 Passed**
+### Week 1 & Week 2 Test Results
+**11 tests passed successfully.**
 
-The automated tests cover:
+Tests cover:
 - Password length validation.
 - Lowercase and uppercase detection.
 - Digit and symbol detection.
@@ -63,6 +79,16 @@ The automated tests cover:
 - Keyboard sequence detection.
 - Repeated character detection.
 - Year pattern detection.
+
+### Week 3 Test Results
+**5 tests passed successfully.**
+
+Tests cover:
+- Breach found detection.
+- No breach found detection.
+- API timeout handling.
+- Connection error handling.
+- Verification that only a 5-character hash prefix is sent.
 
 ## Sample Testing
 
@@ -74,6 +100,10 @@ The automated tests cover:
 ## Security & Ethical Note
 - Never use real personal passwords for testing.
 - Passwords are not printed or intentionally stored by this program.
+- Only the first 5 characters of the SHA-1 hash are sent to the HIBP Range API.
+- The remaining hash comparison happens locally.
+- SHA-1 is used for the HIBP lookup protocol, not for secure password storage.
+- A result of no breach found does not guarantee that a password is secure.
 - Test only systems and accounts you own or have permission to assess.
 
 ## Learning Outcomes
@@ -81,6 +111,9 @@ The automated tests cover:
 - Learned password entropy estimation.
 - Practiced common password pattern detection.
 - Learned automated testing using pytest.
+- Implemented API integration.
+- Understood SHA-1 hashing and k-Anonymity.
+- Practiced error handling and mocking API responses.
 - Improved code organization and debugging skills.
 
 ## Author
@@ -91,4 +124,3 @@ B.E. Computer Science Engineering
 GitHub: [Karthick4521](https://github.com/Karthick4521)
 
 **Internship:** SkillMe – Cybersecurity Internship
-
